@@ -161,7 +161,7 @@ BEGIN {
    {
        if (ref_reads_array[i] == ".")
        {
-          ref_reads_array[i] == 0;
+          ref_reads_array[i] = 0;
        }
 
        ref_reads = ref_reads + ref_reads_array[i];
