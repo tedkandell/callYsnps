@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 
 function usage()
 {
@@ -79,7 +79,7 @@ else if [ "${1}" != "" ]
      fi
 fi
 
-SN=$(bcftools view -h "${input}" | egrep '^##contig=<ID=.*Y,.*|##contig=<ID=C[MP].*,' | sed -e 's/^##contig=<//' -e 's/>//')
+SN=$(bcftools view -h "${input}" | grep -E '^##contig=<ID=.*Y,.*|##contig=<ID=C[MP].*,' | sed -e 's/^##contig=<//' -e 's/>//')
 
 if [[ -z ${SN} ]]
 then
@@ -140,7 +140,7 @@ BEGIN {
    {
        if (alt_reads_array[i] == ".")
        {
-          alt_reads_array[i] == 0;
+          alt_reads_array[i] = 0;
        }
 
        alt_reads = alt_reads + alt_reads_array[i];

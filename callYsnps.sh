@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 
 if [ $# == 0 ] || ( [ ${1: -4} != ".bam" ] && [ ${1: -5} != ".cram" ] )
 then
@@ -88,7 +88,7 @@ echo "${base_filename}.$filetype Y sequence name: ${Y} Build: ${build}"
 if [[ ${bam} != http:* ]] && [[ ${bam} != ftp:* ]]  && [[ ! -f "${bam}.$indextype" ]] && [[ ! -f "${bam%.*}.$indextype" ]] 
 then
    echo "BAM index not found, indexing ${bam} ..."
-   samtools index "${base_filename}.$filetype"
+   samtools index "${bam}"
    if [ $? -ne 0 ]
    then
       echo "indexing of ${base_filename}.$filetype failed."

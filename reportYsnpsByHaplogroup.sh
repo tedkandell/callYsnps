@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 
 function usage()
 {
@@ -81,18 +81,7 @@ then
    exit 1
 fi
 
-SN=$(bcftools view -h "${input}" | egrep '^##contig=<ID=.*Y,.*|##contig=<ID=C[MP].*,' | sed -e 's/^##contig=<//' -e 's/>//')
-
-if [[ -z ${SN} ]]
-then
-   echo "invalid VCF file or VCF link."
-   exit 1
-fi
-
-Y=$(echo "${SN}" | cut -d',' -f1 | cut -d'=' -f2)
-Y_length=$(echo "${SN}" | cut -d',' -f2 | cut -d'=' -f2)
-
-SN=$(bcftools view -h "${input}" | egrep '^##contig=<ID=.*Y,.*|##contig=<ID=C[MP].*,' | sed -e 's/^##contig=<//' -e 's/>//')
+SN=$(bcftools view -h "${input}" | grep -E '^##contig=<ID=.*Y,.*|##contig=<ID=C[MP].*,' | sed -e 's/^##contig=<//' -e 's/>//')
 
 if [[ -z ${SN} ]]
 then
@@ -120,7 +109,7 @@ else
    exit 1
 fi
 
-temp_file=mktemp
+temp_file=$(mktemp)
 trap 'rm -f "$temp_file"' EXIT
 
 bcftools query -i 'ID !="." && QUAL>='${minimumQUAL} -f '%ID\t%POS\t%FIRST_ALT\t%AA\t%DA\t[%AD{0},]\t[%AD{1},]\t%HG\t%YF\t%REF\t%TYPE\n' "${input}" | 
@@ -174,7 +163,7 @@ BEGIN {
    {
        if (alt_reads_array[i] == ".")
        {
-          alt_reads_array[i] == 0;
+          alt_reads_array[i] = 0;
        }
 
        alt_reads = alt_reads + alt_reads_array[i];
